@@ -1,0 +1,74 @@
+# ── Python ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+*.egg-link
+pip-log.txt
+
+# ── Virtual environments ──
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# ── Database ──
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Generated reports / PDFs ──
+backend/reports/
+*.pdf
+*.zip
+
+# ── Alembic ──
+# Keep migrations tracked, but ignore the generated DB
+backend/ef_portal.db
+
+# ── pytest / coverage ──
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── Node / Frontend tooling (if added later) ──
+node_modules/
+npm-debug.log*
+yarn-error.log
+
+# ── IDEs ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ──
+*.log
+logs/
+
+# ── Secrets ──
+*.pem
+*.key
+*.cert
+secrets/
+Test-Project.7z/*
