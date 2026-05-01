@@ -1,0 +1,292 @@
+/* ============================================================
+   EF Financial Portal — Form styles
+   ============================================================ */
+
+/* ── Form card layout ── */
+.form-section {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+  margin-bottom: var(--sp-6);
+  overflow: hidden;
+}
+.form-section-header {
+  padding: var(--sp-5) var(--sp-6);
+  background: var(--c-surface-alt);
+  border-bottom: 1px solid var(--c-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+.form-section-title {
+  font-size: var(--fs-base);
+  font-weight: 700;
+  color: var(--c-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.section-icon { opacity: .7; }
+.form-section-body { padding: var(--sp-6); }
+
+/* ── Field group / row ── */
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-5);
+}
+.field-row:last-child { margin-bottom: 0; }
+.field-row.cols-1 { grid-template-columns: 1fr; }
+.field-row.cols-2 { grid-template-columns: 1fr 1fr; }
+.field-row.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ── Form field ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.field.full { grid-column: 1 / -1; }
+
+.field-label {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-text);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.field-label .required { color: var(--c-error); }
+.field-hint {
+  font-size: var(--fs-xs);
+  color: var(--c-text-2);
+  margin-top: -var(--sp-1);
+}
+
+/* ── Inputs ── */
+.input, select.input, textarea.input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-family: var(--font);
+  color: var(--c-text);
+  background: var(--c-surface);
+  width: 100%;
+  transition: border-color var(--tr), box-shadow var(--tr);
+  appearance: none;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 3px rgba(21,101,192,.12);
+}
+.input::placeholder { color: var(--c-text-3); }
+.input:disabled, .input[readonly] {
+  background: var(--c-surface-alt);
+  color: var(--c-text-2);
+  cursor: not-allowed;
+}
+.input.readonly-prefill {
+  background: #F0F4FF;
+  border-style: dashed;
+  color: var(--c-text-2);
+}
+.input.error { border-color: var(--c-error); }
+
+select.input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23546E7A' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+textarea.input { min-height: 80px; resize: vertical; }
+
+/* Currency input wrapper */
+.currency-field { position: relative; }
+.currency-field .currency-prefix {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--c-text-2); font-size: var(--fs-sm); font-weight: 600;
+  pointer-events: none;
+}
+.currency-field .input { padding-left: 26px; }
+
+/* Age display chip */
+.age-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: var(--c-primary-lt);
+  color: var(--c-primary);
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  margin-top: var(--sp-2);
+}
+
+/* ── Field error message ── */
+.field-error {
+  font-size: var(--fs-xs);
+  color: var(--c-error);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* ── Checkbox / toggle ── */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  cursor: pointer;
+  padding: var(--sp-3) 0;
+  user-select: none;
+}
+.checkbox-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--c-primary); cursor: pointer; }
+.checkbox-label { font-size: var(--fs-sm); font-weight: 500; }
+
+/* ── Dynamic item rows (accounts / liabilities) ── */
+.dynamic-list { display: flex; flex-direction: column; gap: var(--sp-4); }
+.dynamic-item {
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-5);
+  background: var(--c-surface-alt);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  position: relative;
+}
+.dynamic-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--sp-3);
+}
+.dynamic-item-title { font-size: var(--fs-sm); font-weight: 700; color: var(--c-text); }
+.dynamic-item-remove {
+  background: none; border: none; cursor: pointer;
+  color: var(--c-error); font-size: 1.1rem;
+  padding: var(--sp-1); border-radius: var(--r-sm);
+  transition: background var(--tr);
+}
+.dynamic-item-remove:hover { background: var(--c-error-lt); }
+
+.add-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-4);
+  border: 2px dashed var(--c-border-2);
+  border-radius: var(--r-md);
+  background: none;
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  margin-top: var(--sp-3);
+  transition: all var(--tr);
+  font-family: var(--font);
+}
+.add-item-btn:hover {
+  border-color: var(--c-primary);
+  color: var(--c-primary);
+  background: var(--c-primary-lt);
+}
+
+/* ── Report field rows (generate-report page) ── */
+.report-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface);
+  margin-bottom: var(--sp-3);
+  transition: border-color var(--tr);
+}
+.report-field.required-missing { border-color: var(--c-error); background: var(--c-error-lt); }
+.report-field.complete  { border-color: var(--c-success); }
+.rf-label {
+  flex: 1;
+  min-width: 180px;
+}
+.rf-label-text { font-size: var(--fs-sm); font-weight: 600; color: var(--c-text); }
+.rf-label-hint { font-size: var(--fs-xs); color: var(--c-text-2); }
+.rf-input-wrap { flex: 1; position: relative; }
+.rf-actions { display: flex; gap: var(--sp-2); align-items: center; }
+.use-last-btn {
+  white-space: nowrap;
+  font-size: var(--fs-xs);
+  padding: 5px 10px;
+}
+.rf-status { width: 20px; text-align: center; flex-shrink: 0; }
+
+/* ── Calculations sidebar ── */
+.calc-table { width: 100%; }
+.calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-3) 0;
+  border-bottom: 1px solid var(--c-border);
+  font-size: var(--fs-sm);
+}
+.calc-row:last-child { border-bottom: none; }
+.calc-label { color: var(--c-text-2); }
+.calc-value { font-weight: 700; color: var(--c-primary); font-variant-numeric: tabular-nums; }
+.calc-row.total .calc-label { font-weight: 700; color: var(--c-text); }
+.calc-row.total .calc-value { font-size: var(--fs-lg); color: var(--c-primary-dk); }
+.calc-row.negative .calc-value { color: var(--c-error); }
+
+/* ── Form actions footer (sticky) ── */
+.form-actions-bar {
+  background: var(--c-surface);
+  border-top: 1px solid var(--c-border);
+  padding: var(--sp-5) var(--sp-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  box-shadow: 0 -2px 12px rgba(0,0,0,.08);
+}
+.form-actions-right { display: flex; gap: var(--sp-3); }
+
+/* ── Completion banner ── */
+.completion-banner {
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--r-md);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  font-size: var(--fs-sm);
+}
+.completion-banner.complete {
+  background: var(--c-success-lt);
+  border: 1px solid #A5D6A7;
+  color: var(--c-success);
+}
+.completion-banner.incomplete {
+  background: var(--c-warning-lt);
+  border: 1px solid #FFCC80;
+  color: var(--c-warning);
+}
+.completion-fraction { font-weight: 700; font-size: var(--fs-lg); }
+
+@media (max-width: 768px) {
+  .field-row.cols-2, .field-row.cols-3 { grid-template-columns: 1fr; }
+  .report-field { flex-direction: column; align-items: flex-start; }
+  .rf-input-wrap { width: 100%; }
+  .form-actions-bar { flex-direction: column; }
+}
