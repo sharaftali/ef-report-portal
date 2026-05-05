@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Client — EF Financial Portal</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+
+<nav class="navbar" role="navigation">
+  <a href="index.html" class="navbar-brand">EF <span>Financial Portal</span></a>
+  <ul class="navbar-nav">
+    <li><a href="index.html">Clients</a></li>
+  </ul>
+</nav>
+
+<main class="container-md">
+  <div class="breadcrumb">
+    <a href="index.html">Clients</a>
+    <span class="bc-sep">›</span>
+    <span class="form-title">Edit Client</span>
+  </div>
+
+  <div class="page-header">
+    <h1 class="page-title form-title">Edit Client</h1>
+  </div>
+
+  <form id="edit-client-form" novalidate autocomplete="off">
+
+    <!-- Basic Info -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <h2 class="form-section-title"><span class="section-icon">👤</span> Basic Information</h2>
+      </div>
+      <div class="form-section-body">
+        <div class="field-row cols-2">
+          <div class="field">
+            <label class="field-label" for="first_name">First Name <span class="required">*</span></label>
+            <input class="input" id="first_name" type="text" required placeholder="Jane" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label class="field-label" for="last_name">Last Name <span class="required">*</span></label>
+            <input class="input" id="last_name" type="text" required placeholder="Smith" autocomplete="family-name">
+          </div>
+          <div class="field">
+            <label class="field-label" for="dob">Date of Birth <span class="required">*</span></label>
+            <input class="input" id="dob" type="date" required aria-describedby="age-display">
+            <div class="age-chip" id="age-display" aria-live="polite"></div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="ssn_last4">SSN Last 4 Digits <span class="required">*</span></label>
+            <input class="input" id="ssn_last4" type="text" maxlength="4" pattern="\d{4}" required placeholder="1234" inputmode="numeric">
+            <div class="field-hint">Only last 4 digits stored</div>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="is_married">
+          <label class="checkbox-label" for="is_married">Client is married</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spouse Info (conditional) -->
+    <div class="form-section" id="spouse-section" hidden>
+      <div class="form-section-header">
+        <h2 class="form-section-title"><span class="section-icon">💑</span> Spouse Information</h2>
+      </div>
+      <div class="form-section-body">
+        <div class="field-row cols-2">
+          <div class="field">
+            <label class="field-label" for="spouse_first_name">Spouse First Name <span class="required">*</span></label>
+            <input class="input" id="spouse_first_name" type="text" placeholder="Bob">
+          </div>
+          <div class="field">
+            <label class="field-label" for="spouse_last_name">Spouse Last Name <span class="required">*</span></label>
+            <input class="input" id="spouse_last_name" type="text" placeholder="Smith">
+          </div>
+          <div class="field">
+            <label class="field-label" for="spouse_dob">Spouse Date of Birth</label>
+            <input class="input" id="spouse_dob" type="date" aria-describedby="spouse-age-display">
+            <div class="age-chip" id="spouse-age-display" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Financial -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <h2 class="form-section-title"><span class="section-icon">💰</span> Financial Information</h2>
+      </div>
+      <div class="form-section-body">
+        <div class="field-row cols-2">
+          <div class="field">
+            <label class="field-label" for="monthly_salary">Monthly Income <span class="required">*</span></label>
+            <div class="currency-field">
+              <span class="currency-prefix">$</span>
+              <input class="input" id="monthly_salary" type="number" min="0.01" step="0.01" required placeholder="0.00">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="monthly_expense_budget">Monthly Expense Budget <span class="required">*</span></label>
+            <div class="currency-field">
+              <span class="currency-prefix">$</span>
+              <input class="input" id="monthly_expense_budget" type="number" min="0.01" step="0.01" required placeholder="0.00">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="private_reserve_target">Private Reserve Target</label>
+            <div class="currency-field">
+              <span class="currency-prefix">$</span>
+              <input class="input" id="private_reserve_target" type="number" min="0" step="0.01" placeholder="Auto-calculated if blank">
+            </div>
+            <div class="field-hint">Optional — defaults to 6× monthly expenses + insurance</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accounts -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <h2 class="form-section-title"><span class="section-icon">📈</span> Investment Accounts</h2>
+      </div>
+      <div class="form-section-body">
+        <div id="accounts-list" class="dynamic-list"></div>
+        <button type="button" class="add-item-btn" onclick="addAccount()">+ Add Account</button>
+      </div>
+    </div>
+
+    <!-- Liabilities -->
+    <div class="form-section">
+      <div class="form-section-header">
+        <h2 class="form-section-title"><span class="section-icon">🏦</span> Liabilities</h2>
+      </div>
+      <div class="form-section-body">
+        <div id="liabilities-list" class="dynamic-list"></div>
+        <button type="button" class="add-item-btn" onclick="addLiability()">+ Add Liability</button>
+      </div>
+    </div>
+
+  </form>
+
+  <!-- Spacer for sticky bar -->
+  <div style="height:80px"></div>
+</main>
+
+<!-- Sticky action bar -->
+<div class="form-actions-bar">
+  <a href="index.html" class="btn btn-secondary">Cancel</a>
+  <div class="form-actions-right">
+    <button class="btn btn-primary" onclick="saveClient()">Save Client</button>
+    <button class="btn btn-success" onclick="saveAndGenerate()">Save &amp; Generate Report</button>
+  </div>
+</div>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay" role="status">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-msg">Loading…</div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/clients.js"></script>
+</body>
+</html>

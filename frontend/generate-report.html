@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Report — EF Financial Portal</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body>
+
+<nav class="navbar" role="navigation">
+  <a href="index.html" class="navbar-brand">EF <span>Financial Portal</span></a>
+  <ul class="navbar-nav">
+    <li><a href="index.html">Clients</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="index.html">Clients</a>
+    <span class="bc-sep">›</span>
+    <a href="#" class="breadcrumb-client">Client</a>
+    <span class="bc-sep">›</span>
+    <span>Generate Report</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Generate Report — <span id="client-name">…</span></h1>
+      <p class="page-subtitle" id="quarter-label"></p>
+    </div>
+    <div class="btn-group">
+      <a id="history-link" href="#" class="btn btn-ghost">View History</a>
+    </div>
+  </div>
+
+  <!-- Completed notice (hidden by default) -->
+  <div id="completed-notice" hidden></div>
+
+  <!-- Completion banner -->
+  <div id="completion-banner" class="completion-banner incomplete" aria-live="polite">
+    <div class="completion-fraction">0/0</div>
+    <div style="flex:1">
+      <div style="font-weight:600;margin-bottom:var(--sp-2)">Loading fields…</div>
+      <div class="progress-bar"><div class="progress-fill" id="completion-bar" style="width:0%"></div></div>
+    </div>
+    <div>0%</div>
+  </div>
+
+  <!-- Two-column layout: fields left, calcs right -->
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:var(--sp-6);align-items:start">
+
+    <!-- Left: SACS + TCC fields -->
+    <div>
+      <!-- SACS Section -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <h2 class="form-section-title"><span class="section-icon">💵</span> SACS — Cash Flow</h2>
+          <span class="badge badge-info" style="font-size:var(--fs-xs)">5 fields</span>
+        </div>
+        <div class="form-section-body">
+          <p style="font-size:var(--fs-xs);color:var(--c-text-2);margin-bottom:var(--sp-4)">
+            Pre-filled values come from client profile. Override by typing a new amount.
+            Click <strong>Use Last</strong> to copy the previous quarter's value.
+          </p>
+          <div id="sacs-fields">
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TCC Section -->
+      <div class="form-section">
+        <div class="form-section-header">
+          <h2 class="form-section-title"><span class="section-icon">📊</span> TCC — Account Balances</h2>
+        </div>
+        <div class="form-section-body">
+          <p style="font-size:var(--fs-xs);color:var(--c-text-2);margin-bottom:var(--sp-4)">
+            Enter current balances for each account and liability. Fields are auto-saved.
+          </p>
+          <div id="tcc-fields">
+            <div class="skeleton skeleton-row"></div>
+            <div class="skeleton skeleton-row"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Calculations sidebar -->
+    <div style="position:sticky;top:76px">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title" style="font-size:var(--fs-base)">Live Calculations</h3>
+          <span style="font-size:var(--fs-xs);color:var(--c-text-2)">Auto-updated</span>
+        </div>
+        <div class="card-body" style="padding:var(--sp-4)">
+          <div id="calculations">
+            <div class="skeleton skeleton-row" style="height:18px;margin-bottom:8px"></div>
+            <div class="skeleton skeleton-row" style="height:18px;margin-bottom:8px"></div>
+            <div class="skeleton skeleton-row" style="height:18px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download actions (always visible) -->
+      <div class="card" style="margin-top:var(--sp-4)">
+        <div class="card-header"><h3 class="card-title" style="font-size:var(--fs-base)">Download PDFs</h3></div>
+        <div class="card-body" style="display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4)">
+          <button id="btn-sacs" class="btn btn-primary" onclick="downloadReport('sacs')">Download SACS PDF</button>
+          <button id="btn-tcc"  class="btn btn-primary" onclick="downloadReport('tcc')">Download TCC PDF</button>
+          <button id="btn-both" class="btn btn-secondary" onclick="downloadReport('both')">Download Both (ZIP)</button>
+          <hr class="section-divider" style="margin:var(--sp-2) 0">
+          <button id="btn-submit" class="btn btn-success" onclick="submitReport()" disabled>Submit Report</button>
+          <p style="font-size:var(--fs-xs);color:var(--c-text-2);text-align:center">
+            Submit locks the report permanently
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end grid -->
+
+  <div style="height:40px"></div>
+</main>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay" role="status" aria-live="assertive">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-msg">Loading…</div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/report.js"></script>
+<script>
+  // Set history link once client_id is known
+  document.addEventListener('DOMContentLoaded', () => {
+    const cid = new URLSearchParams(window.location.search).get('client_id') || _reportState.clientId;
+    if (cid) {
+      const historyLink = document.getElementById('history-link');
+      historyLink.href    = `report-history.html?client_id=${cid}`;
+      historyLink.onclick = () => sessionStorage.setItem('ef_cid', cid);
+
+      const breadcrumb    = document.querySelector('.breadcrumb-client');
+      breadcrumb.href     = `client-form.html?id=${cid}`;
+      breadcrumb.onclick  = () => sessionStorage.setItem('ef_edit_id', cid);
+    }
+  });
+</script>
+</body>
+</html>

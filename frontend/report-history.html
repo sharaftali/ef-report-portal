@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report History — EF Financial Portal</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<nav class="navbar" role="navigation">
+  <a href="index.html" class="navbar-brand">EF <span>Financial Portal</span></a>
+  <ul class="navbar-nav">
+    <li><a href="index.html">Clients</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="index.html">Clients</a>
+    <span class="bc-sep">›</span>
+    <a href="#" id="edit-link" class="breadcrumb-client">Client</a>
+    <span class="bc-sep">›</span>
+    <span>Report History</span>
+  </div>
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Report History — <span id="client-name">…</span></h1>
+      <p class="page-subtitle">Download or manage quarterly reports</p>
+    </div>
+    <div class="btn-group">
+      <a id="generate-link" href="#" class="btn btn-primary">+ Generate Report</a>
+      <a id="edit-client-link" href="#" class="btn btn-secondary">Edit Client</a>
+    </div>
+  </div>
+
+  <div id="reports-table" aria-live="polite">
+    <div class="skeleton skeleton-row" style="height:200px;border-radius:12px"></div>
+  </div>
+  <div id="pagination"></div>
+</main>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay" role="status" aria-live="assertive">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-msg">Loading…</div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/report.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const cid = new URLSearchParams(window.location.search).get('client_id') || sessionStorage.getItem('ef_cid');
+    if (cid) {
+      document.getElementById('generate-link').href    = `generate-report.html?client_id=${cid}`;
+      document.getElementById('generate-link').onclick = () => sessionStorage.setItem('ef_cid', cid);
+      const editHref = `client-form.html?id=${cid}`;
+      const storeEditId = () => sessionStorage.setItem('ef_edit_id', cid);
+      document.getElementById('edit-client-link').href    = editHref;
+      document.getElementById('edit-client-link').onclick = storeEditId;
+      document.getElementById('edit-link').href            = editHref;
+      document.getElementById('edit-link').onclick         = storeEditId;
+    }
+  });
+</script>
+</body>
+</html>

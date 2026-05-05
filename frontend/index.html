@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clients — EF Financial Portal</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="layout-fixed">
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="navbar-brand">EF <span>Financial Portal</span></a>
+  <ul class="navbar-nav">
+    <li><a href="index.html" class="active" aria-current="page">Clients</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Clients</h1>
+      <p class="page-subtitle">Manage client profiles and generate quarterly reports</p>
+    </div>
+    <a href="add-client.html" class="btn btn-primary">+ Add Client</a>
+  </div>
+
+  <div class="search-bar">
+    <div class="search-input">
+      <span class="search-icon">&#128269;</span>
+      <input type="search" id="search" placeholder="Search by name…" aria-label="Search clients">
+    </div>
+  </div>
+
+  <div id="client-table-container" aria-live="polite">
+    <div class="skeleton skeleton-row" style="height:280px;border-radius:12px"></div>
+  </div>
+</main>
+
+<!-- Loading overlay -->
+<div class="loading-overlay" id="loading-overlay" role="status" aria-live="assertive">
+  <div class="loading-box">
+    <div class="spinner"></div>
+    <div class="loading-msg">Loading…</div>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/api.js"></script>
+<script src="js/clients.js"></script>
+</body>
+</html>
